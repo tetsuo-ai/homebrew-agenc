@@ -1,14 +1,15 @@
 class Agenc < Formula
   desc "Daemon-backed, terminal-native coding agent"
   homepage "https://github.com/tetsuo-ai/agenc-core"
-  url "https://github.com/tetsuo-ai/agenc-releases/releases/download/agenc-v0.19.39/agenc-runtime-0.19.39-darwin-#{Hardware::CPU.arm? ? "arm64" : "x64"}-node26-abi147.tar.gz"
+  arch = Hardware::CPU.arm? ? "arm64" : "x64"
+  url "https://github.com/tetsuo-ai/agenc-releases/releases/download/agenc-v0.19.39/agenc-runtime-0.19.39-darwin-#{arch}-node26-abi147.tar.gz"
   version "0.19.39"
   arm64_sha256 = "6c257c9ed85de891cab250e04214628640bed6f2ff8503cf96c0281302b3b9b6"
   x64_sha256 = "b84e3150c4e2afc40c5d7bef1778413b9661076ad259c7334889f02a1a01944c"
   sha256 Hardware::CPU.arm? ? arm64_sha256 : x64_sha256
   license "MIT"
 
-  # The runtime artifact includes its reviewed Node 26.5.0 executable. Keep
+  # The runtime artifact includes its own reviewed Node executable. Keep
   # ripgrep as the only host tool dependency used by the coding-agent surface.
   depends_on macos: :ventura
   depends_on "ripgrep"
