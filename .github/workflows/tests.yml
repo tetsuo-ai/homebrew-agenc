@@ -34,7 +34,11 @@ jobs:
 
       - run: brew test-bot --only-cleanup-before
       - run: brew test-bot --only-setup
-      - run: brew test-bot --only-tap-syntax
+      # Style and audit read the same files on every Mac. The tools they need have no ready
+      # build for Intel Macs any more: there this step would first compile them for hours.
+      - name: Run brew test-bot --only-tap-syntax
+        if: runner.arch != 'X64'
+        run: brew test-bot --only-tap-syntax
       - run: brew test-bot --only-formulae
 
       - name: Install and test AgenC

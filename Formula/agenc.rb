@@ -1,17 +1,22 @@
 class Agenc < Formula
   desc "Daemon-backed, terminal-native coding agent"
   homepage "https://github.com/tetsuo-ai/agenc-core"
-  url "https://github.com/tetsuo-ai/agenc-releases/releases/download/agenc-v0.19.38/agenc-runtime-0.19.38-darwin-#{Hardware::CPU.arm? ? "arm64" : "x64"}-node26-abi147.tar.gz"
-  version "0.19.38"
-  arm64_sha256 = "4ccc9620e89c28d701284f431fb2ddb0d22b24fb0a66d689dca10812386cc3b4"
-  x64_sha256 = "e23330b8b8f62b0d99306b63e6dd552e7cd6a71049285822c116f6ec9fa83b44"
+  arch = Hardware::CPU.arm? ? "arm64" : "x64"
+  url "https://github.com/tetsuo-ai/agenc-releases/releases/download/agenc-v0.19.39/agenc-runtime-0.19.39-darwin-#{arch}-node26-abi147.tar.gz"
+  version "0.19.39"
+  arm64_sha256 = "6c257c9ed85de891cab250e04214628640bed6f2ff8503cf96c0281302b3b9b6"
+  x64_sha256 = "b84e3150c4e2afc40c5d7bef1778413b9661076ad259c7334889f02a1a01944c"
   sha256 Hardware::CPU.arm? ? arm64_sha256 : x64_sha256
   license "MIT"
 
-  # The runtime artifact includes its reviewed Node 26.5.0 executable. Keep
-  # ripgrep as the only host tool dependency used by the coding-agent surface.
+  # The runtime artifact includes its own reviewed Node executable and its own
+  # ripgrep. Homebrew's ripgrep serves the shell commands an agent writes. It has
+  # no ready build for Intel Macs any more, where it would be compiled for hours.
   depends_on macos: :ventura
-  depends_on "ripgrep"
+
+  on_arm do
+    depends_on "ripgrep"
+  end
 
   def install
     odie "AgenC requires macOS 13.5 or newer." if MacOS.full_version < "13.5"
