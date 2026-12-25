@@ -9,10 +9,14 @@ class Agenc < Formula
   sha256 Hardware::CPU.arm? ? arm64_sha256 : x64_sha256
   license "MIT"
 
-  # The runtime artifact includes its own reviewed Node executable. Keep
-  # ripgrep as the only host tool dependency used by the coding-agent surface.
+  # The runtime artifact includes its own reviewed Node executable and its own
+  # ripgrep. Homebrew's ripgrep serves the shell commands an agent writes. It has
+  # no ready build for Intel Macs any more, where it would be compiled for hours.
   depends_on macos: :ventura
-  depends_on "ripgrep"
+
+  on_arm do
+    depends_on "ripgrep"
+  end
 
   def install
     odie "AgenC requires macOS 13.5 or newer." if MacOS.full_version < "13.5"
